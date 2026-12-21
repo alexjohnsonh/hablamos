@@ -186,7 +186,10 @@
   function say(text, slow) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text).replace(/[¿¡…]/g, ""));
+    let t = String(text).replace(/[¿¡…]/g, "").trim();
+    // On its own, voices read "y" as the letter name ("i griega"). As a word it's just "ee".
+    if (/^y$/i.test(t)) t = "i";
+    const u = new SpeechSynthesisUtterance(t);
     const v = chosenVoice(); if (v) u.voice = v;
     u.lang = v ? v.lang : "es-ES";
     const base = (me() && me().settings.rate) || 0.95;

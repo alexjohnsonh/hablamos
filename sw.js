@@ -1,4 +1,4 @@
-const CACHE = "hablamos-v3";
+const CACHE = "hablamos-v4";
 const FILES = ["./", "index.html", "styles.css", "course.js", "app.js", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
