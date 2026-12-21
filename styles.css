@@ -149,3 +149,4 @@ nav.bottom button.on{color:var(--red)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:50;font-weight:700;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+textarea:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink);background:#fff}

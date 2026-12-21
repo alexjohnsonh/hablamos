@@ -539,11 +539,20 @@
   }
   const accentBar = () => `<div class="accents">${["á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡"].map(c => `<button type="button" data-ch="${c}">${c}</button>`).join("")}</div>`;
   function wireAccents(input) {
-    app.querySelectorAll("[data-ch]").forEach(b => b.onmousedown = b.ontouchstart = e => {
+    // Remember the caret while typing; iOS reports a bogus selection once the field loses focus.
+    let caret = null;
+    const keep = () => { if (document.activeElement === input) caret = [input.selectionStart, input.selectionEnd]; };
+    ["keyup", "click", "input", "select"].forEach(ev => input.addEventListener(ev, keep));
+    input.addEventListener("blur", () => { if (caret && caret[0] === 0 && caret[1] === input.value.length && input.value) caret = null; });
+    app.querySelectorAll("[data-ch]").forEach(b => b.onpointerdown = e => {
       e.preventDefault();
-      const s = input.selectionStart ?? input.value.length, en = input.selectionEnd ?? s;
+      const len = input.value.length;
+      let [s, en] = document.activeElement === input ? [input.selectionStart, input.selectionEnd] : (caret || [len, len]);
+      if (s == null || s > len) s = len;
+      if (en == null || en > len || en < s) en = s;
       input.value = input.value.slice(0, s) + b.dataset.ch + input.value.slice(en);
-      input.setSelectionRange(s + 1, s + 1);
+      caret = [s + 1, s + 1];
+      if (document.activeElement === input) input.setSelectionRange(s + 1, s + 1);
       input.dispatchEvent(new Event("input"));
     });
   }
